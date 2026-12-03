@@ -1,0 +1,30 @@
+# Звіт про регресійний дефект та верифікацію дефектів модуля v2.0.0
+
+## 1. Новий регресійний дефект (регресія v2)
+
+### [BUG-009] Регресія v2: LeaveCalculator.canRequest() повертає false при граничному значенні тривалості відпустки (duration == balance)
+
+* **ID дефекту:** `BUG-009` (GitHub Issue `#10`)
+* **Тип дефекту:** Регресія v2 (`Passed` у `v1.0.0` → `Failed` у `v2.0.0`)
+* **Джерело виявлення:** Автотест `LeaveCalculatorTest#canRequestBoundaryChecks` (`src/test/java/ua/kpi/tzyapz/personal/LeaveCalculatorTest.java`, рядок 111)
+* **Пов'язана вимога:** `BL-40` (Умова подання заявки на відпустку: заявка дозволена, якщо запитувана тривалість не перевищує доступний баланс `duration <= balance`)
+* **Серйозність (Severity):** `Major`
+* **Пріоритет (Priority):** `P2`
+* **Статус:** `New` / `Open` (`sprint:5`)
+* **Виконавець та дата виявлення:** Ходячих Нікіта, 03.12.2026
+
+**Передумови:**
+* Зібрано та підключено модуль бізнес-логіки `personal-module` версії `2.0.0` (`ua.kpi.tzyapz.personal.LeaveCalculator`).
+* У попередній версії `v1.0.0` тест `LeaveCalculatorTest#canRequestBoundaryChecks` виконувався успішно (`Passed`).
+
+**Кроки відтворення:**
+1. Викликати метод `LeaveCalculator.canRequest(requestedDays, availableBalance)` для граничного випадку, коли запитувана кількість днів відпустки дорівнює доступному балансу (`requestedDays == availableBalance`, наприклад `5` днів при балансі `5` днів).
+2. Порівняти повернуте логічне значення з очікуваним згідно зі специфікацією `BL-40`.
+3. Альтернативно: виконати `mvn test -Dtest=LeaveCalculatorTest#canRequestBoundaryChecks` на модулі `v2.0.0`.
+
+**Фактичний результат (v2.0.0):**
+* Метод `canRequest()` повертає `false` (заявка на відпустку відхиляється, ніби балансу недостатньо).
+* Вивід JUnit 5: `org.opentest4j.AssertionFailedError: expected: <true> but was: <false>`.
+
+**Очікуваний результат:**
+* Метод `canRequest()` має повертати `true`, оскільки умова `duration <= balance` виконується на межі діапазону.
