@@ -1,7 +1,7 @@
 # Регресійні тест-кейси модуля «Персонал+» — Sprint 5
 
 - Об’єкт: `ua.kpi.tzyapz.personal`, v1.0.0 → v2.0.0; вимоги BL-10–BL-80.
-- Тест-аналітик: Сиротін Максим; виконавець прогону v2: Ходячих Нікіта (25.11.2026, за повідомленням команди).
+- Тест-аналітик: Сиротін Максим; виконавець прогону v2: Ходячих Нікіта (03.12.2026, за повідомленням команди).
 - Джерела: [кейси v1](../sprint4/test-cases.md), [підсумок v1](../sprint4/qa-personal/docs/surefire-summary.md), [XML/TXT Surefire v2](attachments/surefire-reports/), [код тестів v2](qa-personal/src/test/java/ua/kpi/tzyapz/personal/).
 
 ## Підсумок прогону JUnit
